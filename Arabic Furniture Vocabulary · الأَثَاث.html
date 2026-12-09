@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأَثَاث · Arabic Furniture Vocabulary</title>
+<meta name="claude:search" content="An interactive Arabic–English vocabulary lesson about furniture and rooms. Learners tap words to hear Arabic, play a matching game and a listen-and-pick game, read a shop dialogue with tap-for-meaning words, then take a final test. Calm ink-green and gold design with colour-coded rooms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F4EE;--card:#fff;--ink:#1E3B34;--mut:#5d7068;--gold:#B88A2E;--line:#dbe3d8;--ok:#2f8a5b;--okbg:#e2f3e9;--bad:#b84a47;--badbg:#f8e4e2;--head:#1E3B34;--headtxt:#F4E9C9;
+--shop:#B88A2E;--bed:#5B7FA6;--living:#B8607A;--kitchen:#C9772E;--bath:#3E9A8E;--more:#7B6AA8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121c19;--card:#1c2b27;--ink:#E8EFE7;--mut:#9fb2aa;--gold:#DDB35C;--line:#2c403a;--ok:#5cc58a;--okbg:#1d3a2c;--bad:#e57f7a;--badbg:#412423;--head:#0d1513;--headtxt:#F0DFAE;--shop:#DDB35C;--bed:#86A9D2;--living:#E08AA3;--kitchen:#EE9C55;--bath:#5FC4B6;--more:#A898D6}}
+:root[data-theme="dark"]{--bg:#121c19;--card:#1c2b27;--ink:#E8EFE7;--mut:#9fb2aa;--gold:#DDB35C;--line:#2c403a;--ok:#5cc58a;--okbg:#1d3a2c;--bad:#e57f7a;--badbg:#412423;--head:#0d1513;--headtxt:#F0DFAE;--shop:#DDB35C;--bed:#86A9D2;--living:#E08AA3;--kitchen:#EE9C55;--bath:#5FC4B6;--more:#A898D6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;padding-bottom:84px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ar{font-family:Amiri,"Scheherazade New","Noto Naskh Arabic",serif;direction:rtl}
+header{background:var(--head);color:var(--headtxt);text-align:center;padding:26px 16px 22px;border-bottom:4px solid var(--gold)}
+header .ar{font-size:3.2rem;line-height:1.3;display:block}
+header p{margin:2px 0 0;font-size:.95rem;opacity:.85}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+h2{font-size:1.25rem;margin:22px 0 4px}
+.sub{color:var(--mut);margin:0 0 12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{background:var(--gold);color:#fff;border:0;border-radius:12px;padding:11px 22px;font-weight:700}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.sw{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
+.grp{border-left:6px solid var(--c);padding-left:14px;margin:26px 0 8px}
+.grp h2{margin:0;color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.card:active{transform:scale(.97)}
+.card .em{font-size:1.6rem}
+.card .ar{font-size:2.1rem;line-height:1.5}
+.card .tr{color:var(--mut);font-style:italic;font-size:.9rem}
+.card .en{font-weight:700;transition:filter .2s}
+.cover .card:not(.rev) .en{filter:blur(8px)}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols>div{display:flex;flex-direction:column;gap:10px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 8px;min-height:58px;font-weight:700;font-size:1rem}
+.tile.ar{font-size:1.7rem;font-weight:400;line-height:1.4}
+.tile.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--card))}
+.tile.done{border-color:var(--ok);background:var(--okbg);opacity:.75;pointer-events:none}
+.tile.shake{animation:sh .35s;border-color:var(--bad)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.big{width:104px;height:104px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:2.6rem;display:block;margin:6px auto 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 8px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.opt.ar{font-weight:400;font-size:1.7rem}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{min-height:52px;margin:14px 0 8px;text-align:center;font-weight:600}
+.fb .ar{font-size:1.6rem}
+.q{text-align:center;margin:4px 0 16px}
+.q .ar{font-size:2.6rem;line-height:1.5;display:block}
+.q small{color:var(--mut)}
+.res{text-align:center}
+.res .score{font-size:3rem;font-weight:700;color:var(--gold)}
+.miss{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.miss button{border:1.5px solid var(--bad);background:var(--badbg);border-radius:12px;padding:6px 12px}
+.miss .ar{font-size:1.4rem;margin-right:6px}
+.line{display:flex;flex-direction:column;margin:14px 0;max-width:94%}
+.line.s{align-self:flex-start}
+.line.b{align-self:flex-end;margin-left:auto}
+.dlg{display:flex;flex-direction:column}
+.who{font-size:.82rem;color:var(--mut);font-weight:600;margin:0 8px 3px}
+.line.b .who{text-align:right}
+.bub{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;position:relative}
+.line.s .bub{border-left:6px solid var(--bed)}
+.line.b .bub{border-right:6px solid var(--living)}
+.bub.hl{box-shadow:0 0 0 3px var(--gold)}
+.bub .ar{font-size:1.75rem;line-height:1.9}
+.bub .tr{color:var(--mut);font-style:italic;font-size:.92rem}
+.bub .en{font-weight:600;margin-top:2px}
+.hp .tr,.he .en{display:none}
+.w{border-bottom:3px solid var(--gold);cursor:pointer;border-radius:3px}
+.w:hover{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.spk{position:absolute;top:8px;left:8px;border:0;background:var(--line);border-radius:50%;width:32px;height:32px}
+.bub{padding-left:48px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:600;max-width:92%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:10}
+nav button{flex:1;border:0;background:none;padding:6px 2px;border-radius:12px;font-weight:600;font-size:.82rem;color:var(--mut);display:flex;flex-direction:column;align-items:center}
+nav button span{font-size:1.4rem}
+nav button.on{color:var(--ink);background:color-mix(in srgb,var(--gold) 22%,transparent)}
+@media (max-width:420px){.opts{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><span class="ar">الأَثَاث</span><p>Furniture · learn it, play it, prove it</p></header>
+<main>
+<section id="learn" class="on">
+ <h2>1 · Learn the words</h2>
+ <p class="sub">Tap any card to hear it. Then switch on “Cover English” and test yourself: tap a card to reveal the answer.</p>
+ <div class="bar"><label class="sw"><input type="checkbox" id="cov"> Cover English</label></div>
+ <div id="cards"></div>
+</section>
+<section id="play">
+ <h2>2 · Play</h2>
+ <p class="sub">Two short games. Wrong answers come back until you know them.</p>
+ <div class="bar"><button class="chip on" data-g="m">🧩 Match pairs</button><button class="chip" data-g="l">🎧 Hear it, pick it</button></div>
+ <div class="box" id="game"></div>
+</section>
+<section id="talk">
+ <h2>3 · Read the dialogue</h2>
+ <p class="sub">Underlined words are today’s vocabulary: tap one for its meaning and sound. Tap 🔊 to hear a whole line.</p>
+ <div class="bar"><button class="btn" id="pall">▶ Play whole dialogue</button><label class="sw"><input type="checkbox" id="tp" checked> Pronunciation</label><label class="sw"><input type="checkbox" id="te" checked> English</label></div>
+ <div class="dlg hp-off" id="dlg"></div>
+</section>
+<section id="test">
+ <h2>4 · Final test</h2>
+ <p class="sub">15 questions: meanings, Arabic words, and the dialogue. No hints, just you.</p>
+ <div class="box" id="tbox"></div>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav>
+ <button class="on" data-t="learn"><span>📖</span>Learn</button>
+ <button data-t="play"><span>🎮</span>Play</button>
+ <button data-t="talk"><span>💬</span>Dialogue</button>
+ <button data-t="test"><span>✅</span>Test</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const GR={shop:"Shopping words",bed:"Bedroom · غُرْفَةُ النَّوْمِ",living:"Living room · غُرْفَةُ الْجُلُوسِ",kitchen:"Kitchen · الْمَطْبَخ",bath:"Bathroom · الْحَمَّام",more:"Little helpers"};
+const W=[
+["shop","يَشْتَرِي","yashtarī","to buy","🛒"],["shop","يَبِيعُ","yabī‘u","to sell","🏷️"],["shop","أَيّ","ayy","which / any","❓"],["shop","خِدْمَة","khidma","service","🤝"],["shop","بَعْض","ba‘ḍ","some of","🔹"],["shop","كُلّ","kull","all of","🌐"],["shop","أَثَاث","athāth","furniture","🪑"],
+["bed","النَّوْم","an-nawm","sleeping","😴"],["bed","يَنَامُ","yanāmu","to sleep","🛌"],["bed","سَرِير","sarīr","bed","🛏️"],["bed","سِتَارَة","sitāra","curtain","🪟"],
+["living","الْجُلُوس","al-julūs","sitting","🧘"],["living","يَجْلِسُ","yajlisu","to sit","💺"],["living","أَرِيكَة","arīka","sofa","🛋️"],["living","سَجَّادَة","sajjāda","mat / carpet","🟫"],
+["kitchen","مَطْبَخ","maṭbakh","kitchen","🍳"],["kitchen","فُرْن","furn","oven","♨️"],["kitchen","ثَلَّاجَة","thallāja","fridge","🧊"],
+["bath","سَخَّان","sakhkhān","boiler","🚿"],["bath","سَاخِن","sākhin","hot","🔥"],["bath","بَارِد","bārid","cold","🥶"],["bath","مِرْآة","mir’āh","mirror","🪞"],
+["more","شَيْء","shay’","thing","📦"],["more","آخَر","ākhar","other / else","➕"],["more","أُرِيدُ","urīdu","I want","🙋"],["more","غُرْفَة","ghurfa","room","🚪"],["more","حَمَّام","ḥammām","bathroom","🛁"],["more","مَاذَا","mādhā","what","🤔"],["more","مُشَاهَدَة","mushāhada","viewing","👀"]
+].map(([g,ar,tr,en,em],id)=>({id,g,ar,tr,en,em}));
+const ids=[...W.keys()];
+
+/* sound */
+let warned=false;
+function voice(){const v=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("ar"));return v[0]}
+function mk(t){const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;const v=voice();if(v)u.voice=v;return u}
+function noVoice(){if(!voice()&&!warned){warned=true;toast("No Arabic voice found on this device. Use the written pronunciation under each word.")}}
+function say(t){if(!("speechSynthesis" in window)){noVoice();return}speechSynthesis.cancel();noVoice();speechSynthesis.speak(mk(t))}
+let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200)}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+
+/* tabs */
+$$("nav button").forEach(b=>b.onclick=()=>{speechSynthesis&&speechSynthesis.cancel();$$("nav button").forEach(x=>x.classList.toggle("on",x==b));$$("section").forEach(s=>s.classList.toggle("on",s.id==b.dataset.t));scrollTo(0,0);if(b.dataset.t=="test"&&!$("#tbox").innerHTML)testIntro()});
+
+/* learn */
+$("#cards").innerHTML=Object.keys(GR).map(g=>`<div class="grp" style="--c:var(--${g})"><h2>${GR[g]}</h2></div><div class="grid">${W.filter(w=>w.g==g).map(w=>`<button class="card" style="--c:var(--${g})" data-i="${w.id}"><span class="em">${w.em}</span><span class="ar">${w.ar}</span><span class="tr">${w.tr}</span><span class="en">${w.en}</span></button>`).join("")}</div>`).join("");
+$("#cards").onclick=e=>{const c=e.target.closest(".card");if(!c)return;c.classList.toggle("rev");say(W[c.dataset.i].ar)};
+$("#cov").onchange=e=>{$("#learn").classList.toggle("cover",e.target.checked);$$(".card").forEach(c=>c.classList.remove("rev"))};
+
+/* play */
+let gm="m";const G=$("#game");
+$$("[data-g]").forEach(b=>b.onclick=()=>{$$("[data-g]").forEach(x=>x.classList.toggle("on",x==b));gm=b.dataset.g;gm=="m"?mStart():lStart()});
+let mR,mI,mMiss,mSel,mDone;
+function mStart(){mR=[];const s=shuf(ids);for(let i=0;i<s.length;i+=6)mR.push(s.slice(i,i+6));if(mR[mR.length-1].length<4)mR[mR.length-2]=mR[mR.length-2].concat(mR.pop());mI=0;mMiss=0;mRound()}
+function mRound(){const r=mR[mI];mDone=0;mSel=null;G.innerHTML=`<div class="prog"><i style="width:${mI/mR.length*100}%"></i></div><p class="sub">Round ${mI+1} of ${mR.length}: tap an Arabic word, then its English meaning.</p><div class="cols"><div>${shuf(r).map(i=>`<button class="tile ar" data-s="a" data-i="${i}">${W[i].ar}</button>`).join("")}</div><div>${shuf(r).map(i=>`<button class="tile" data-s="e" data-i="${i}">${W[i].en}</button>`).join("")}</div></div><div class="fb" id="mfb"></div>`}
+G.onclick=e=>{if(gm!="m")return;const b=e.target.closest(".tile");if(!b||b.classList.contains("done"))return;
+ if(b.dataset.s=="a")say(W[b.dataset.i].ar);
+ if(!mSel){mSel=b;b.classList.add("on");return}
+ if(mSel.dataset.s==b.dataset.s){mSel.classList.remove("on");mSel=b;b.classList.add("on");return}
+ if(mSel.dataset.i==b.dataset.i){[mSel,b].forEach(x=>{x.classList.remove("on");x.classList.add("done")});say(W[b.dataset.i].ar);mSel=null;mDone++;
+  if(mDone==mR[mI].length){$("#mfb").innerHTML=`<button class="btn" id="mn">${mI+1<mR.length?"Next round":"Finish"}</button>`;$("#mn").onclick=()=>{mI++;mI<mR.length?mRound():mEnd()}}}
+ else{mMiss++;const a=mSel;mSel=null;[a,b].forEach(x=>{x.classList.remove("on");x.classList.add("shake");setTimeout(()=>x.classList.remove("shake"),400)})}};
+function mEnd(){G.innerHTML=`<div class="res"><div class="score">${mMiss==0?"Perfect! 🌟":"Well done! 🎉"}</div><p>${mMiss==0?"Every pair right first time.":`You made ${mMiss} slip${mMiss>1?"s":""}. Play once more to lock them in.`}</p><button class="btn" id="ma">Play again</button></div>`;$("#ma").onclick=mStart}
+let lQ,lOk,lRe;
+function lStart(){lQ=shuf(ids).slice(0,10);lOk=0;lRe=new Set();lAsk()}
+function lAsk(){if(!lQ.length){G.innerHTML=`<div class="res"><div class="score">Masha’Allah! 🎧</div><p>Your ears are trained. Try the dialogue next, or play again.</p><button class="btn" id="la">Play again</button></div>`;$("#la").onclick=lStart;return}
+ const id=lQ[0],o=shuf([id,...shuf(ids.filter(i=>i!=id)).slice(0,3)]);
+ G.innerHTML=`<div class="prog"><i style="width:${lOk*10}%"></i></div><p class="sub" style="text-align:center">Listen, then pick the meaning.</p><button class="big" id="lp" aria-label="Play sound">🔊</button><div class="opts">${o.map(i=>`<button class="opt" data-i="${i}"><span style="font-size:1.6rem">${W[i].em}</span>${W[i].en}</button>`).join("")}</div><div class="fb" id="lfb"></div>`;
+ $("#lp").onclick=()=>say(W[id].ar);setTimeout(()=>say(W[id].ar),250);
+ $$(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.i==id;$$(".opt").forEach(x=>{x.disabled=true;if(x.dataset.i==id)x.classList.add("ok")});if(!ok)b.classList.add("bad");lQ.shift();if(ok){if(!lRe.has(id))lOk++;}else if(!lRe.has(id)){lRe.add(id);lQ.push(id)}
+  $("#lfb").innerHTML=`<span class="ar">${W[id].ar}</span> · ${W[id].tr} = ${W[id].en}<br>${ok?"✅ Correct":"Not quite, it will come back"}<br><button class="btn" id="ln" style="margin-top:8px">Next</button>`;say(W[id].ar);$("#ln").onclick=lAsk})}
+mStart();
+
+/* dialogue */
+const D=[
+["b","السَّلَامُ عَلَيْكُمْ.","as-salāmu ‘alaykum.","Peace be upon you. (Hello)"],
+["s","وَعَلَيْكُمُ السَّلَامُ. {أَيَّ|which / any} {خِدْمَةٍ|service}؟","wa ‘alaykumu s-salām. ayya khidmatin?","And peace be upon you. How can I help you?"],
+["b","أُرِيدُ {بَعْضَ|some of} {الأَثَاثِ|furniture}.","urīdu ba‘ḍa l-athāth.","I want some furniture."],
+["s","مَاذَا تُرِيدُ {لِغُرْفَةِ|for + room} {النَّوْمِ|sleeping}؟","mādhā turīdu li-ghurfati n-nawm?","What do you want for the bedroom? (room of sleeping)"],
+["b","أُرِيدُ {سَرِيرًا|bed} {وَسِتَارَةً|and + curtain}.","urīdu sarīran wa sitāratan.","I want a bed and a curtain."],
+["s","وَمَاذَا تُرِيدُ {لِغُرْفَةِ|for + room} {الْجُلُوسِ|sitting}؟","wa mādhā turīdu li-ghurfati l-julūs?","And what do you want for the living room? (room of sitting)"],
+["b","أُرِيدُ {أَرِيكَةً|sofa} {وَسَجَّادَةً|and + carpet}.","urīdu arīkatan wa sajjādatan.","I want a sofa and a carpet."],
+["s","وَمَاذَا تُرِيدُ {لِلْمَطْبَخِ|for the + kitchen}؟","wa mādhā turīdu li-l-maṭbakh?","And what do you want for the kitchen?"],
+["b","أُرِيدُ {فُرْنًا|oven} {وَثَلَّاجَةً|and + fridge}.","urīdu furnan wa thallājatan.","I want an oven and a fridge."],
+["s","وَمَاذَا تُرِيدُ {لِلْحَمَّامِ|for the + bathroom}؟","wa mādhā turīdu li-l-ḥammām?","And what do you want for the bathroom?"],
+["b","أُرِيدُ {سَخَّانًا|boiler} {وَمِرْآةً|and + mirror}.","urīdu sakhkhānan wa mir’āh.","I want a boiler and a mirror."],
+["s","هَلْ تُرِيدُ {شَيْئًا|thing} {آخَرَ|other / else}؟","hal turīdu shay’an ākhar?","Do you want anything else?"],
+["b","شُكْرًا، أُرِيدُ {مُشَاهَدَةَ|viewing} {الأَثَاثِ|furniture}.","shukran, urīdu mushāhadata l-athāth.","Thank you, I want to view the furniture."],
+["s","تَفَضَّلْ.","tafaḍḍal.","Please, go ahead."]];
+const plain=s=>s.replace(/\{([^|]+)\|[^}]+\}/g,"$1");
+const mark=s=>s.replace(/\{([^|]+)\|([^}]+)\}/g,'<span class="w" data-m="$2">$1</span>');
+$("#dlg").innerHTML=D.map((l,i)=>`<div class="line ${l[0]}"><div class="who">${l[0]=="s"?"البائع · Seller":"المشتري · Buyer"}</div><div class="bub" id="b${i}"><button class="spk" data-l="${i}" aria-label="Play line">🔊</button><div class="ar">${mark(l[1])}</div><div class="tr">${l[2]}</div><div class="en">${l[3]}</div></div></div>`).join("");
+$("#dlg").onclick=e=>{const w=e.target.closest(".w"),s=e.target.closest(".spk");if(w){toast(w.textContent+" = "+w.dataset.m);say(w.textContent)}else if(s)say(plain(D[s.dataset.l][1]))};
+$("#tp").onchange=e=>$("#dlg").classList.toggle("hp",!e.target.checked);
+$("#te").onchange=e=>$("#dlg").classList.toggle("he",!e.target.checked);
+let playing=false;
+function clr(){playing=false;$("#pall").textContent="▶ Play whole dialogue";$$(".bub").forEach(b=>b.classList.remove("hl"))}
+$("#pall").onclick=()=>{if(!("speechSynthesis" in window))return noVoice();if(playing){speechSynthesis.cancel();clr();return}
+ speechSynthesis.cancel();noVoice();playing=true;$("#pall").textContent="■ Stop";
+ D.forEach((l,i)=>{const u=mk(plain(l[1]));u.onstart=()=>{$$(".bub").forEach(b=>b.classList.remove("hl"));$("#b"+i).classList.add("hl");$("#b"+i).scrollIntoView({block:"center",behavior:"smooth"})};if(i==D.length-1)u.onend=clr;speechSynthesis.speak(u)})};
+
+/* test */
+let T,tI,tS,tMiss;
+function testIntro(){$("#tbox").innerHTML=`<div class="res"><div class="score">15 questions</div><p>5 × Arabic → English<br>5 × English → Arabic<br>5 × finish the dialogue</p><button class="btn" id="ts">Start the test</button></div>`;$("#ts").onclick=tStart}
+const CL=[["أُرِيدُ ___ وَسِتَارَةً.","I want a bed and a curtain.","سَرِيرًا",["أَرِيكَةً","فُرْنًا","مِرْآةً"],9],
+["أُرِيدُ أَرِيكَةً وَ___.","I want a sofa and a carpet.","سَجَّادَةً",["ثَلَّاجَةً","سِتَارَةً","سَخَّانًا"],14],
+["أُرِيدُ فُرْنًا وَ___.","I want an oven and a fridge.","ثَلَّاجَةً",["مِرْآةً","سَرِيرًا","أَرِيكَةً"],17],
+["أُرِيدُ سَخَّانًا وَ___.","I want a boiler and a mirror.","مِرْآةً",["سَجَّادَةً","ثَلَّاجَةً","سِتَارَةً"],21],
+["هَلْ تُرِيدُ ___ آخَرَ؟","Do you want anything else?","شَيْئًا",["أَرِيكَةً","ثَلَّاجَةً","سِتَارَةً"],22]];
+function tStart(){const s=shuf(ids);T=[];
+ s.slice(0,5).forEach(i=>T.push({p:`<span class="ar">${W[i].ar}</span><small>What does it mean?</small>`,s:W[i].ar,o:[i,...shuf(ids.filter(x=>x!=i)).slice(0,3)].map(x=>({t:W[x].en,ok:x==i})),id:i}));
+ s.slice(5,10).forEach(i=>T.push({p:`<span style="font-size:1.8rem;font-weight:700">${W[i].en}</span><small>Which Arabic word?</small>`,ar:1,o:[i,...shuf(ids.filter(x=>x!=i)).slice(0,3)].map(x=>({t:W[x].ar,ok:x==i,a:1})),id:i}));
+ shuf(CL).forEach(c=>T.push({p:`<span class="ar" style="font-size:2rem">${c[0]}</span><small>${c[1]}<br>Choose the missing word.</small>`,o:[c[2],...c[3]].map(x=>({t:x,ok:x==c[2],a:1})),id:c[4],cl:c[0].replace("___",c[2])}));
+ tI=0;tS=0;tMiss=[];tAsk()}
+function tAsk(){if(tI>=T.length)return tEnd();const q=T[tI];
+ $("#tbox").innerHTML=`<div class="prog"><i style="width:${tI/T.length*100}%"></i></div><p class="sub" style="text-align:center">Question ${tI+1} of ${T.length}</p><div class="q">${q.p}</div><div class="opts">${shuf(q.o).map((o,k)=>`<button class="opt${o.a?" ar":""}" data-k="${k}" data-ok="${o.ok?1:0}">${o.t}</button>`).join("")}</div><div class="fb" id="tfb"></div>`;
+ if(q.s)say(q.s);
+ $$("#tbox .opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.ok=="1";$$("#tbox .opt").forEach(x=>{x.disabled=true;if(x.dataset.ok=="1")x.classList.add("ok")});if(!ok)b.classList.add("bad");
+  if(ok)tS++;else tMiss.push(q.id);const w=W[q.id];
+  $("#tfb").innerHTML=`${ok?"✅ Correct":"❌ Not quite"}<br>${q.cl?`<span class="ar">${q.cl}</span><br>`:""}<span class="ar">${w.ar}</span> · ${w.tr} = ${w.en}<br><button class="btn" id="tn" style="margin-top:8px">${tI+1<T.length?"Next":"See my result"}</button>`;say(q.cl||w.ar);$("#tn").onclick=()=>{tI++;tAsk()}})}
+function tEnd(){const m=[...new Set(tMiss)];const msg=tS>=13?"Excellent! You can read the dialogue with confidence.":tS>=9?"Good progress. Review the words below, then try again.":"A good start. Go back to Learn and Play, then retake the test.";
+ $("#tbox").innerHTML=`<div class="res"><div class="score">${tS} / ${T.length}</div><p><b>${msg}</b></p>${m.length?`<p class="sub">Words to review (tap to hear):</p><div class="miss">${m.map(i=>`<button data-i="${i}"><span class="ar">${W[i].ar}</span>${W[i].en}</button>`).join("")}</div>`:"<p>No mistakes at all! 🌟</p>"}<button class="btn" id="tr">Retake test</button></div>`;
+ $("#tr").onclick=tStart;$$(".miss button").forEach(b=>b.onclick=()=>say(W[b.dataset.i].ar))}
+</script>
+</body>
+</html>
